@@ -1,0 +1,14 @@
+{
+	"name": "merged",
+	"version": "0.0.0",
+	"private": true,
+	"scripts": {
+		"deploy": "wrangler deploy",
+		"dev": "wrangler dev",
+		"start": "wrangler dev"
+	},
+	"devDependencies": {
+		"@cloudflare/kv-asset-handler": "^0.3.0",
+		"wrangler": "^4.62.0"
+	}
+}
