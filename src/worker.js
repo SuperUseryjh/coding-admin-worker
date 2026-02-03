@@ -349,7 +349,7 @@ async function arrayBufferToBase64(buffer) {
             let allQuestions = [];
   
             // If QUESTIONS_KV is empty, add some initial mock data
-            if (listResponse.keys.length === 0) { 
+            if (listResponse && listResponse.keys && listResponse.keys.length === 0) { 
                 const smallFileBase64 = btoa('This is a small dummy file content.'); 
                 const initialQuestions = [
                     { _id: "q1", questionTitle: "两数之和", questionAuthor: "张三", questionDifficulty: "easy", status: "pending", email: "user1@example.com", dataPackageName: "q1_data.zip", dataPackageContentBase64: smallFileBase64, comment: "", questionDescription: "# 两数之和\n给定一个整数数组 nums 和一个整数目标值 target，请你在该数组中找出和为目标值 target 的那两个整数，并返回它们的数组下标。\n\n你可以假设每种输入只会对应一个答案。但是，数组中同一个元素在答案里不能重复出现。\n\n你可以按任意顺序返回答案。\n\n## 示例\n\n输入：`nums = [2,7,11,15], target = 9`\n输出：`[0,1]`\n解释：因为 `nums[0] + nums[1] == 9` ，所以我们返回 `[0, 1]`。\n", submissionDate: new Date().toISOString(), submitterIp: "192.168.1.1" },
@@ -363,7 +363,7 @@ async function arrayBufferToBase64(buffer) {
                     allQuestions.push(q);
                 }
                 console.log("QUESTIONS_KV is empty, seeded with initial questions.");
-            } else {
+            } else if (listResponse && listResponse.keys) {
                 // Iterate over all keys and get corresponding question data
                 for (const key of listResponse.keys) {
                     const questionStr = await env.QUESTIONS_KV.get(key.name);
