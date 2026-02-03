@@ -963,7 +963,7 @@ async function handleEvent(request, env) {
 
     // Otherwise, serve static assets
     try {
-        return await getAssetFromKV(event, {
+        return await getAssetFromKV(request, {
             mapRequestToAsset: request => {
                 const parsedUrl = new URL(request.url);
                 let pathname = parsedUrl.pathname;
